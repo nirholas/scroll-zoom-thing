@@ -63,18 +63,25 @@ echo
 # ── Copy ───────────────────────────────────────────────────────────────────
 mkdir -p "$DEST"
 
+# A half-built project would make the next attempt fail with "already exists".
+SCAFFOLD_OK=0
+trap '[[ "$SCAFFOLD_OK" == 1 ]] || rm -rf "$DEST"' EXIT
+
 if [[ "$TEMPLATE" == "minimal" ]]; then
   cp -r "$SRC"/. "$DEST"/
 else
-  # Copy everything except .git, _site, templates/, scripts/, node_modules
-  rsync -a \
-    --exclude='.git' \
-    --exclude='_site' \
-    --exclude='templates' \
-    --exclude='scripts' \
-    --exclude='node_modules' \
-    --exclude='.venv' \
-    "$SRC"/ "$DEST"/
+  # Copy everything except .git, _site, templates/, scripts/, node_modules.
+  # tar is used instead of rsync because rsync is missing on many minimal systems.
+  tar -C "$SRC" \
+    --exclude='./.git' \
+    --exclude='./_site' \
+    --exclude='./templates' \
+    --exclude='./scripts' \
+    --exclude='./tests' \
+    --exclude='./examples' \
+    --exclude='./node_modules' \
+    --exclude='./.venv' \
+    -cf - . | tar -C "$DEST" -xf -
 fi
 
 # ── Prompt for placeholder values ──────────────────────────────────────────
@@ -150,6 +157,34 @@ done < <(find "$DEST" \
             \) \
             -print0)
 
+# ── Apply the answers to the copied root repo ───────────────────────────────
+# marketing-hero and product-docs copy the root repo, which holds real content
+# rather than {{PLACEHOLDERS}}, so the answers are written into the fields that
+# the ten-variables list in AGENTS.md names.
+if [[ "$TEMPLATE" != "minimal" ]]; then
+  echo "→ Applying your answers to mkdocs.yml and overrides/home.html"
+  perl -pi -e '
+    s/^site_name:.*/site_name: $ENV{SITE_NAME}/;
+    s/^site_description:.*/site_description: $ENV{SITE_DESCRIPTION}/;
+    s/^site_url:.*/site_url: $ENV{SITE_URL}/;
+    s/^repo_url:.*/repo_url: $ENV{REPO_URL}/;
+    s/^repo_name:.*/repo_name: $ENV{REPO_NAME}/;
+  ' "$DEST/mkdocs.yml"
+  perl -0pi -e '
+    sub href { my $h = shift; $h =~ m{^[a-z][a-z0-9+.-]*:|^#}i ? $h : "{{ \x27$h\x27 | url }}" }
+    s{<h1>.*?</h1>}{<h1>$ENV{HERO_HEADLINE}</h1>}s;
+    s{(</h1>\s*(?:<!--.*?-->\s*)?)<p>.*?</p>}{$1<p>$ENV{HERO_SUBHEAD}</p>}s;
+    s{<a href="[^"]*" class="md-button md-button--primary">.*?</a>}{
+      "<a href=\"" . href($ENV{PRIMARY_CTA_HREF}) . "\" class=\"md-button md-button--primary\">$ENV{PRIMARY_CTA_LABEL}</a>" }se;
+    s{<a href="[^"]*" class="md-button">.*?</a>}{
+      "<a href=\"" . href($ENV{SECONDARY_CTA_HREF}) . "\" class=\"md-button\">$ENV{SECONDARY_CTA_LABEL}</a>" }se;
+  ' "$DEST/overrides/home.html"
+  # Files that name this repo's owner do not belong in someone else's project.
+  rm -f "$DEST/CITATION.cff" "$DEST/humans.txt" \
+        "$DEST/.github/CODEOWNERS" "$DEST/.github/FUNDING.yml" \
+        "$DEST/.github/repository-metadata.json"
+fi
+
 # ── Strip pillars/intro for product-docs ───────────────────────────────────
 if [[ "$TEMPLATE" == "product-docs" ]]; then
   echo "→ Stripping pillars and intro sections"
@@ -165,6 +200,8 @@ rm -rf .git
 git init -q
 git add .
 git commit -q -m "init: scaffold $PROJECT_NAME from $TEMPLATE template"
+
+SCAFFOLD_OK=1
 
 # ── Done ───────────────────────────────────────────────────────────────────
 echo

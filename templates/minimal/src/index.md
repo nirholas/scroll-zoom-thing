@@ -1,4 +1,5 @@
 ---
+template: home.html
 title: {{SITE_NAME}}
 description: {{SITE_DESCRIPTION}}
 ---
