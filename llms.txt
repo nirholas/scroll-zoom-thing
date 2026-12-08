@@ -16,6 +16,12 @@ After `AGENTS.md`, the most useful files in priority order:
 - [`agents/parallax-agent.md`](agents/parallax-agent.md) — parallax-focused persona
 - [`agents/image-agent.md`](agents/image-agent.md) — imagery-focused persona
 
+## Examples and tests
+
+- [`examples/scaffold-and-build.sh`](examples/scaffold-and-build.sh) - prompt-free scaffold of a new site from a template, strict build, and a check that the hero rendered
+- [`scripts/new-site.sh`](scripts/new-site.sh) - the scaffolder (templates: minimal, marketing-hero, product-docs)
+- [`tests/test_new_site.py`](tests/test_new_site.py) - pytest suite that scaffolds each template and runs `mkdocs build --strict` (`python -m pytest -q`)
+
 ## Source files (the four that matter)
 
 - [`mkdocs.yml`](mkdocs.yml) — site config

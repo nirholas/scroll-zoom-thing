@@ -152,6 +152,35 @@ Output goes to `_site/`. Upload that directory to any static host, or use one of
 
 To swap in your own art, drop replacement AVIF files into `src/assets/hero/`, keeping the naming convention (`N-description@4x.avif`), update the references in `overrides/home.html`, and `mkdocs serve` will pick them up on save.
 
+
+### Scaffold a new site
+
+To start a separate project from a template instead of editing this repository, run the scaffolder. It prompts for the ten per-project variables (or reads them from environment variables), writes them into the copy, initializes a git repo and leaves the project next to this one:
+
+```bash
+./scripts/new-site.sh my-project minimal   # or marketing-hero, product-docs
+cd ../my-project
+pip install -r requirements.txt
+mkdocs build --strict
+```
+
+[`examples/scaffold-and-build.sh`](examples/scaffold-and-build.sh) is a runnable, prompt-free version that scaffolds a site, builds it with `--strict` and checks that the hero headline reached `_site/index.html`:
+
+```bash
+./examples/scaffold-and-build.sh parallax-demo minimal
+```
+
+The `minimal` template ships zero-byte placeholder layers in `src/assets/hero/`: replace them with real AVIF files before deploying (see [Converting images to AVIF](#converting-images-to-avif)).
+
+### Run the tests
+
+The test suite scaffolds every template into a temporary directory and builds each result with `mkdocs build --strict`:
+
+```bash
+pip install -r requirements.txt -r requirements-dev.txt
+python -m pytest -q
+```
+
 ---
 
 ## Repository layout

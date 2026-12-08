@@ -71,6 +71,12 @@ Per-layer variables set inline on each `<picture>` element:
 | convert-images | Converts source images to AVIF at @4x resolution |
 | tune-layers | Adjusts depth and crop per layer for visual balance |
 
+## Scaffolding and tests
+
+- `scripts/new-site.sh <project> <minimal|marketing-hero|product-docs>` creates a new site next to the repo. Answers come from prompts or from the environment variables SITE_NAME, SITE_DESCRIPTION, SITE_URL, REPO_URL, REPO_NAME, HERO_HEADLINE, HERO_SUBHEAD, PRIMARY_CTA_LABEL, PRIMARY_CTA_HREF, SECONDARY_CTA_LABEL, SECONDARY_CTA_HREF, PRIMARY_COLOR, ACCENT_COLOR.
+- `examples/scaffold-and-build.sh` runs the scaffolder without prompts and builds the result with `mkdocs build --strict`.
+- `python -m pytest -q` (after `pip install -r requirements.txt -r requirements-dev.txt`) scaffolds every template and builds each one strictly.
+
 ## Constraints
 
 - No JavaScript in the parallax implementation — CSS only

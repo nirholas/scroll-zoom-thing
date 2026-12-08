@@ -17,7 +17,7 @@ Open an issue using the templates in `.github/ISSUE_TEMPLATE/`.
 1. Fork the repo
 2. Create a branch: `git checkout -b fix/your-thing`
 3. Make your changes
-4. Test with `mkdocs serve`
+4. Test with `mkdocs serve`, then run `pip install -r requirements.txt -r requirements-dev.txt && python -m pytest -q` (scaffolds every template and builds it with `mkdocs build --strict`)
 5. Open a PR against `main`
 
 ### CSS changes
