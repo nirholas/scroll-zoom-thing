@@ -1,0 +1,58 @@
+# scroll-zoom-thing: full reference for LLMs
+
+> A MkDocs Material template that builds a 3D perspective scroll hero in pure CSS.
+
+## What it is
+
+scroll-zoom-thing packages the layered 3D scroll hero used by Material for MkDocs' own documentation (technique by squidfunk/mkdocs-material, MIT) as a standalone template. It ships a Jinja home template, the parallax stylesheet, four AVIF hero layers, scaffolding for new sites, tests and agent skills. The repository LICENSE is an all-rights-reserved notice, so ask the author before reusing the code.
+
+## How the parallax works
+
+1. The scroll container `.mdx-parallax` gets `perspective`, which sets up a 3D rendering context.
+2. Each layer is a `<picture>` with `transform: translateZ(...)` that pushes it back in 3D space.
+3. Layers further back move slower during normal scroll, the way distant mountains move slower than foreground trees.
+4. `scale()` compensates for the size reduction caused by depth, so every layer fills the viewport.
+5. There is no JavaScript and there are no scroll events in the parallax. The browser does the 3D projection.
+
+## Per-layer variables
+
+Set inline on each `<picture class="mdx-parallax__layer">` in `overrides/home.html`:
+
+| Variable | Type | Effect |
+|---|---|---|
+| `--md-parallax-depth` | number | Back-distance. Higher means slower scroll. Default ladder 8, 5, 2, 1 (back to front) |
+| `--md-image-position` | percentage | Horizontal `object-position`, the visible crop |
+
+## Repository layout
+
+```
+mkdocs.yml                 site config (docs_dir: src, site_dir: _site, theme custom_dir: overrides)
+overrides/home.html        hero template (extends main.html)
+overrides/main.html        base override: social tags and JSON-LD via partials/seo.html
+src/index.md               home page (template: home.html)
+src/assets/stylesheets/home.css   parallax engine
+src/assets/hero/           AVIF layers (N-description@4x.avif)
+src/assets/social-card.png 1200x630 Open Graph image (extra.og_image)
+scripts/new-site.sh        scaffolder: minimal, marketing-hero, product-docs
+templates/                 template sources
+tests/test_new_site.py     scaffolds each template and runs mkdocs build --strict
+skills/, agents/, .claude/commands/   agent skills and personas
+```
+
+## Commands
+
+- `pip install -r requirements.txt && mkdocs serve` runs the site on http://localhost:8000
+- `mkdocs build` writes the static site to `_site/`
+- `./scripts/new-site.sh my-project minimal` scaffolds a new site
+- `pip install -r requirements.txt -r requirements-dev.txt && python -m pytest -q` runs the tests
+
+## Constraints
+
+- MkDocs Material is required.
+- Hero images are AVIF, named `N-description@4x.avif`.
+- The parallax has no JavaScript. `home.css` has opt-in `.safari` and `.ff-hack` rules for browser quirks, but nothing in the repository sets those classes.
+- `home.css` has no `prefers-reduced-motion` rule; the documentation shows one to add.
+
+## Credits
+
+Parallax technique and original CSS from squidfunk/mkdocs-material (MIT, copyright Martin Donath). Example content from the PAI project.

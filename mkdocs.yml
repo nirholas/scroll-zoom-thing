@@ -1,7 +1,7 @@
 # AGENT: site_name — browser tab title and site header (e.g. "Acme Documentation")
 site_name: scroll-zoom-thing
 # AGENT: site_description — meta description and OG tag (one sentence)
-site_description: A pure-CSS 3D parallax MkDocs Material template — no JavaScript, four AVIF layers, one perspective container.
+site_description: A pure-CSS 3D parallax MkDocs Material template with no JavaScript in the parallax: four AVIF layers and one perspective container.
 # AGENT: site_url — production URL; canonical URL and sitemap base
 site_url: https://scroll-zoom-thing.pages.dev
 # AGENT: repo_url — "View on GitHub" link target
@@ -67,6 +67,7 @@ markdown_extensions:
 
 extra:
   generator: false
+  og_image: assets/social-card.png
   social:
     - icon: fontawesome/brands/x-twitter
       link: https://x.com/nichxbt

@@ -1,0 +1,34 @@
+{#- Social cards and structured data. Included from main.html (every page) via the extrahead block.
+    Image: set extra.og_image in mkdocs.yml to a path under docs_dir (1200x630 PNG works best).
+    Absolute URLs need site_url; without it the image tags are skipped. -#}
+{%- set seo_title = page.meta.title if page.meta and page.meta.title else (page.title if page.title else config.site_name) -%}
+{%- if not page.is_homepage and seo_title != config.site_name -%}
+  {%- set seo_title = seo_title ~ " - " ~ config.site_name -%}
+{%- endif -%}
+{%- set seo_desc = page.meta.description if page.meta and page.meta.description else config.site_description -%}
+<meta property="og:site_name" content="{{ config.site_name | e }}">
+<meta property="og:type" content="{{ 'website' if page.is_homepage else 'article' }}">
+<meta property="og:title" content="{{ seo_title | e }}">
+<meta property="og:description" content="{{ seo_desc | e }}">
+{% if page.canonical_url %}<meta property="og:url" content="{{ page.canonical_url | e }}">{% endif %}
+<meta name="twitter:card" content="{{ 'summary_large_image' if config.site_url and config.extra.og_image else 'summary' }}">
+<meta name="twitter:title" content="{{ seo_title | e }}">
+<meta name="twitter:description" content="{{ seo_desc | e }}">
+{% if config.site_url and config.extra.og_image %}
+<meta property="og:image" content="{{ config.site_url | trim('/') }}/{{ config.extra.og_image }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="{{ config.site_url | trim('/') }}/{{ config.extra.og_image }}">
+{% endif %}
+{% if page.is_homepage %}
+<script type="application/ld+json">
+{{ {
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": config.site_name,
+  "description": seo_desc,
+  "url": page.canonical_url,
+  "codeRepository": config.repo_url
+} | tojson }}
+</script>
+{% endif %}

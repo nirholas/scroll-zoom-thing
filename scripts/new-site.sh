@@ -180,6 +180,8 @@ if [[ "$TEMPLATE" != "minimal" ]]; then
       "<a href=\"" . href($ENV{SECONDARY_CTA_HREF}) . "\" class=\"md-button\">$ENV{SECONDARY_CTA_LABEL}</a>" }se;
   ' "$DEST/overrides/home.html"
   # Files that name this repo's owner do not belong in someone else's project.
+  rm -f "$DEST/src/llms.txt" "$DEST/src/llms-full.txt" "$DEST/src/assets/social-card.png"
+  perl -ni -e 'print unless /^\s*og_image:/' "$DEST/mkdocs.yml"
   rm -f "$DEST/CITATION.cff" "$DEST/humans.txt" \
         "$DEST/.github/CODEOWNERS" "$DEST/.github/FUNDING.yml" \
         "$DEST/.github/repository-metadata.json"

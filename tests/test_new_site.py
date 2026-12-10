@@ -109,6 +109,13 @@ def test_scaffold_builds_strictly(workspace: Path, template: str) -> None:
     assert 'href="about/" class="md-button">About</a>' in index
     assert "https://demo.example.invalid/" in index
     assert not (dest / "CITATION.cff").exists() or template == "minimal"
+    if template != "minimal":
+        assert '<meta property="og:site_name" content="Demo Site">' in index
+        assert "application/ld+json" in index
+        assert "social-card" not in mkdocs_yml and "social-card" not in index
+        assert not (dest / "src" / "llms.txt").exists()
+        assert not (dest / "src" / "llms-full.txt").exists()
+        assert not (dest / "src" / "assets" / "social-card.png").exists()
 
 
 def test_example_script_scaffolds_and_builds(workspace: Path) -> None:

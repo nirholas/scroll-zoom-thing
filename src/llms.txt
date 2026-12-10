@@ -1,0 +1,43 @@
+# scroll-zoom-thing
+
+> A MkDocs Material template that builds a 3D perspective scroll hero in pure CSS: one `perspective` container and a handful of AVIF layers pushed back with `translateZ` and rescaled with `scale()`. The parallax uses no JavaScript and no scroll listeners. This site is the template built and deployed to Cloudflare Pages.
+
+The repository `LICENSE` is an all-rights-reserved notice; ask the author before reusing the code. The example page content is the PAI documentation, bundled as a real-world demo.
+
+## Start here
+
+- [Home](https://scroll-zoom-thing.pages.dev/): the parallax hero
+- [How it works](https://scroll-zoom-thing.pages.dev/overview/how-it-works/): perspective, translateZ and scale, step by step
+- [Quickstart](https://scroll-zoom-thing.pages.dev/getting-started/quickstart/): run it locally with `pip install -r requirements.txt` and `mkdocs serve`
+- [Use as template](https://scroll-zoom-thing.pages.dev/getting-started/use-as-template/): scaffold a new site with `scripts/new-site.sh`
+- [Local development](https://scroll-zoom-thing.pages.dev/getting-started/local-development/)
+
+## Customize
+
+- [Your own layers](https://scroll-zoom-thing.pages.dev/guides/your-own-layers/)
+- [Hero copy](https://scroll-zoom-thing.pages.dev/guides/hero-copy/)
+- [Theme](https://scroll-zoom-thing.pages.dev/guides/theme/)
+- [Pages and nav](https://scroll-zoom-thing.pages.dev/guides/pages-and-nav/)
+- [AI image generation](https://scroll-zoom-thing.pages.dev/ai/image-generation/)
+- [Advanced CSS](https://scroll-zoom-thing.pages.dev/advanced/css-techniques/)
+- [Video layers](https://scroll-zoom-thing.pages.dev/advanced/video-layers/)
+- [Performance](https://scroll-zoom-thing.pages.dev/advanced/performance/)
+
+## Deploy
+
+- [Cloudflare Pages](https://scroll-zoom-thing.pages.dev/deploy/cloudflare/), [Vercel](https://scroll-zoom-thing.pages.dev/deploy/vercel/), [GitHub Pages](https://scroll-zoom-thing.pages.dev/deploy/github-pages/), [Netlify](https://scroll-zoom-thing.pages.dev/deploy/netlify/), [Railway](https://scroll-zoom-thing.pages.dev/deploy/railway/)
+
+## Reference
+
+- [CSS variables](https://scroll-zoom-thing.pages.dev/reference/css-variables/): `--md-parallax-depth` and `--md-image-position` per layer
+- [File structure](https://scroll-zoom-thing.pages.dev/reference/file-structure/)
+- [FAQ](https://scroll-zoom-thing.pages.dev/reference/faq/)
+- [Glossary](https://scroll-zoom-thing.pages.dev/reference/glossary/)
+- [Full reference for LLMs](https://scroll-zoom-thing.pages.dev/llms-full.txt)
+
+## Source
+
+- [Repository](https://github.com/nirholas/scroll-zoom-thing)
+- [AGENTS.md](https://github.com/nirholas/scroll-zoom-thing/blob/main/AGENTS.md): operator's manual for coding agents
+- [overrides/home.html](https://github.com/nirholas/scroll-zoom-thing/blob/main/overrides/home.html): the hero template
+- [home.css](https://github.com/nirholas/scroll-zoom-thing/blob/main/src/assets/stylesheets/home.css): the parallax CSS
