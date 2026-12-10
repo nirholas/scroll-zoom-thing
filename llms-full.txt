@@ -17,40 +17,16 @@ scroll-zoom-thing is a minimal, well-documented reference implementation of a pu
 ## Repository structure
 
 ```
-docs/
-├── overrides/
-│   └── home.html                    # Jinja2 template — layer <picture> elements
-├── assets/
-│   ├── stylesheets/
-│   │   └── home.css                 # All parallax CSS, heavily commented
-│   └── hero/                        # Drop AVIF layer images here
-│       └── .gitkeep
-├── index.md
-├── how-it-works.md
-├── your-own-layers.md
-├── advanced-css.md
-├── ai-image-generation.md
-├── agents.md
-├── github-pages.md
-└── mkdocs-skills.md
-mkdocs.yml
-skills/
-├── SKILL.md
-├── setup-parallax/SKILL.md
-├── generate-prompts/SKILL.md
-├── convert-images/SKILL.md
-└── tune-layers/SKILL.md
-.claude/
-└── commands/
-    ├── setup-parallax.md
-    ├── generate-prompts.md
-    ├── convert-images.md
-    ├── tune-layers.md
-    └── deploy.md
-agents/
-├── agent.md
-├── image-agent.md
-└── parallax-agent.md
+mkdocs.yml                 site config (docs_dir: src, site_dir: _site)
+overrides/home.html        hero template (Jinja, extends main.html)
+overrides/main.html        base override: social tags and JSON-LD
+src/                       site content, assets/stylesheets/home.css, assets/hero/
+scripts/new-site.sh        scaffolder (minimal, marketing-hero, product-docs)
+templates/                 template sources
+tests/test_new_site.py     scaffolds each template and builds it with --strict
+skills/                    agent skills (setup-parallax, generate-prompts, convert-images, tune-layers)
+agents/                    agent personas (agent, image-agent, parallax-agent)
+.claude/commands/          slash commands for the same skills plus deploy
 ```
 
 ## CSS variables

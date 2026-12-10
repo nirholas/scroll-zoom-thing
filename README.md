@@ -5,7 +5,13 @@
 <!-- /three.ws:badges -->
 
 
-> A pure-CSS 3D parallax MkDocs Material template. No JavaScript, no scroll listeners, no animation frame loops. Just `perspective`, `translateZ`, and `scale()`, plus a handful of AVIF layers, wired into the browser's own scroll rendering.
+scroll-zoom-thing is a MkDocs Material template that builds a 3D perspective scroll hero in pure CSS: one `perspective` container, a handful of AVIF layers pushed back with `translateZ` and rescaled with `scale()`. The parallax itself uses no JavaScript, no scroll listeners and no animation frame loops.
+
+```bash
+git clone https://github.com/nirholas/scroll-zoom-thing && cd scroll-zoom-thing
+pip install -r requirements.txt
+mkdocs serve    # http://localhost:8000
+```
 
 **Live demo:** [scroll-zoom-thing.pages.dev](https://scroll-zoom-thing.pages.dev) (this repository, built and deployed to Cloudflare Pages).
 
@@ -76,7 +82,7 @@ Click any button above. Each deploys this repository as-is, with the PAI docs as
 2. **AVIF layers, four planes deep.** Four panoramic AVIF images stacked at depths 8, 5, 2, 1 give a perceptible parallax range without bloating asset weight beyond ~600 KB total.
 3. **Production-tested.** The site you build from this repository is the documentation site for [PAI](https://github.com/nirholas/PAI), an open-source bootable Linux distribution for offline AI. It is not a toy. The same code renders the deployed build at [scroll-zoom-thing.pages.dev](https://scroll-zoom-thing.pages.dev).
 
-The hero scroll feels cinematic because it is cinematic. It is the same projection math a 3D rendering engine uses to put objects at depth — applied to scroll position instead of camera position.
+The hero scroll feels cinematic because it is cinematic. It is the same projection math a 3D rendering engine uses to put objects at depth: applied to scroll position instead of camera position.
 
 If you have ever wondered "how do they do that thing where the background drifts slower than the foreground while you scroll, and why is my JavaScript version always janky?", this repo is the answer. The trick is that there is no trick. The browser already knows how to project 3D geometry during scroll. You just have to tell it that your layers exist in 3D space.
 
@@ -100,7 +106,7 @@ You can keep all of it, replace any of it, or strip it back to the hero alone. E
 Three CSS rules carry most of the weight:
 
 ```css
-/* 1. Scroll container — establishes a 3D perspective and scrolls itself */
+/* 1. Scroll container: establishes a 3D perspective and scrolls itself */
 .mdx-parallax {
   height: 100vh;
   overflow: hidden auto;
@@ -187,7 +193,7 @@ python -m pytest -q
 
 ```
 scroll-zoom-thing/
-├── mkdocs.yml                     # MkDocs config — nav, theme, plugins
+├── mkdocs.yml                     # MkDocs config: nav, theme, plugins
 ├── requirements.txt               # mkdocs-material + extensions
 ├── .python-version                # Python 3.12 pin (Vercel, Railway, etc.)
 ├── runtime.txt                    # Python version for Heroku-style platforms
@@ -238,12 +244,12 @@ The fastest path from zero to your own parallax site:
 1. **Click "Use this template"** on GitHub (or fork the repo manually)
 2. **Click a deploy button** at the top of this README, pointed at your fork
 3. **Replace the four AVIF layers** in `src/assets/hero/` with your own (same filenames, or update `overrides/home.html` to match)
-4. **Edit the hero copy** in `overrides/home.html` — change the `<h1>` and paragraph in `.mdx-hero__teaser`
+4. **Edit the hero copy** in `overrides/home.html`: change the `<h1>` and paragraph in `.mdx-hero__teaser`
 5. **Replace the page content** in `src/` with your docs (delete what you don't need)
-6. **Update `mkdocs.yml`** — set `site_name`, `site_url`, `repo_url`, and the `nav` block to match your docs
-7. **Push** — your deploy platform rebuilds automatically
+6. **Update `mkdocs.yml`**: set `site_name`, `site_url`, `repo_url`, and the `nav` block to match your docs
+7. **Push**: your deploy platform rebuilds automatically
 
-Steps 3 through 6 are the substantive work. Steps 1, 2, and 7 are clicks. Most adopters are done in 30–60 minutes if their assets are ready.
+Steps 3 through 6 are the substantive work. Steps 1, 2, and 7 are clicks. Most adopters are done in 30-60 minutes if their assets are ready.
 
 ---
 
@@ -367,7 +373,7 @@ Four layers is the practical sweet spot. Fewer and the depth effect is subtle. M
 
 - Keep the horizon line consistent across layers. Mismatched horizons destroy the illusion.
 - Anchor foreground elements to the bottom of the frame.
-- Avoid hard vertical edges on transparent layers — they show as cutouts when the image scales past viewport width.
+- Avoid hard vertical edges on transparent layers: they show as cutouts when the image scales past viewport width.
 - Match color and lighting across layers. Layers rendered separately with different lighting feel off even when geometry is right.
 
 ---
@@ -392,7 +398,7 @@ soft dawn lighting, muted cool palette,
 consistent with: [style reference]
 ```
 
-**Working tools:** Google ImageFX, Midjourney (`--ar 16:5`), DALL-E 3, Adobe Firefly, Stable Diffusion. Each has its own tricks for transparent output — Midjourney's `--no background` flag, DALL-E's "isolated on white" + post-process removal, Stable Diffusion's `rembg` CLI, Firefly's Generative Fill.
+**Working tools:** Google ImageFX, Midjourney (`--ar 16:5`), DALL-E 3, Adobe Firefly, Stable Diffusion. Each has its own tricks for transparent output: Midjourney's `--no background` flag, DALL-E's "isolated on white" + post-process removal, Stable Diffusion's `rembg` CLI, Firefly's Generative Fill.
 
 The `skills/generate-prompts/` skill bundled with this repo will generate a set of layered prompts for you given a scene description, ready to paste into your generator of choice.
 
@@ -449,7 +455,7 @@ Tuning is iterative. Open the site in a browser with the inspector visible, chan
 - **Identical `object-position` on every layer.** Wastes the parallax. Stagger them slightly so different parts of each image come into view as you scroll.
 - **Forgetting transparency on the mid layer.** You will see a rectangle of sky covering everything below it.
 
-The `skills/tune-layers/` skill automates the common adjustments — invoke it with a description like "the middle layer scrolls too fast" or "the foreground is cropped too far right" and it will propose specific value changes.
+The `skills/tune-layers/` skill automates the common adjustments: invoke it with a description like "the middle layer scrolls too fast" or "the foreground is cropped too far right" and it will propose specific value changes.
 
 ---
 
@@ -460,7 +466,7 @@ Open [`overrides/home.html`](overrides/home.html). The hero copy lives in the `.
 ```html
 <div class="mdx-hero__teaser md-typeset">
   <h1>Your AI. Your keys. Your OS.</h1>
-  <p>PAI is a full Linux desktop on a USB drive — private AI, cold-signing, encryption, all of it local.</p>
+  <p>PAI is a full Linux desktop on a USB drive: private AI, cold-signing, encryption, all of it local.</p>
   <a href="{{ 'quickstart/' | url }}" class="md-button md-button--primary">Quickstart</a>
   <a href="{{ 'general/how-pai-works/' | url }}" class="md-button">Learn more</a>
 </div>
@@ -468,7 +474,7 @@ Open [`overrides/home.html`](overrides/home.html). The hero copy lives in the `.
 
 Replace the heading, paragraph, and button targets with your own. The `{{ 'path/' | url }}` Jinja2 filter resolves correctly under both root and subdirectory deployments. Use it for any internal link.
 
-The buttons inherit Material's button styles — `md-button` for outlined, `md-button md-button--primary` for filled. You can have as many as you like; on mobile they wrap.
+The buttons inherit Material's button styles: `md-button` for outlined, `md-button md-button--primary` for filled. You can have as many as you like; on mobile they wrap.
 
 ---
 
@@ -499,7 +505,7 @@ nav:
       - Privacy Policy: privacy.md
 ```
 
-Or omit them from `nav` entirely — they will still build at their URL but won't appear in the sidebar.
+Or omit them from `nav` entirely: they will still build at their URL but won't appear in the sidebar.
 
 ---
 
@@ -519,7 +525,7 @@ The PAI color theme lives in [`src/assets/pai-theme.css`](src/assets/pai-theme.c
 }
 ```
 
-Replace these values with your brand colors. Material exposes a long list of `--md-*` variables — see the [Material for MkDocs theming docs](https://squidfunk.github.io/mkdocs-material/setup/changing-the-colors/) for the full set. You can also swap between Material's named palettes by editing `mkdocs.yml`:
+Replace these values with your brand colors. Material exposes a long list of `--md-*` variables: see the [Material for MkDocs theming docs](https://squidfunk.github.io/mkdocs-material/setup/changing-the-colors/) for the full set. You can also swap between Material's named palettes by editing `mkdocs.yml`:
 
 ```yaml
 theme:
@@ -529,7 +535,7 @@ theme:
     accent: indigo
 ```
 
-For a multi-scheme site (light/dark toggle), define both schemes in the palette block — see Material's docs.
+For a multi-scheme site (light/dark toggle), define both schemes in the palette block: see Material's docs.
 
 ---
 
@@ -545,7 +551,7 @@ The repo's `vercel.json` configures everything: Python build, output directory, 
 2. Import Git Repository → pick your fork
 3. Click Deploy. Vercel reads `vercel.json` and builds.
 
-For PR preview deployments, Vercel does this automatically — every PR gets a unique URL. Production deploys happen on push to `main`.
+For PR preview deployments, Vercel does this automatically: every PR gets a unique URL. Production deploys happen on push to `main`.
 
 ### Cloudflare Pages
 
@@ -597,7 +603,7 @@ Free tier covers static sites generously. Netlify's edge functions are useful if
 Each platform has its own custom domain flow, but the pattern is the same:
 
 1. Add the domain in the platform's dashboard
-2. Update DNS — typically a `CNAME` record pointing to the platform's edge (`cname.vercel-dns.com`, `your-project.pages.dev`, `your-username.github.io`, etc.)
+2. Update DNS: typically a `CNAME` record pointing to the platform's edge (`cname.vercel-dns.com`, `your-project.pages.dev`, `your-username.github.io`, etc.)
 3. Wait for TLS provisioning (usually under a minute)
 4. Update `site_url` in `mkdocs.yml` to your custom domain so internal links and the sitemap resolve correctly
 
@@ -607,7 +613,7 @@ For GitHub Pages specifically, drop a `CNAME` file with your domain at the root 
 echo "docs.example.com" > CNAME
 ```
 
-(Or place it inside `src/` — MkDocs copies anything in `docs_dir` to the build output.)
+(Or place it inside `src/`: MkDocs copies anything in `docs_dir` to the build output.)
 
 ---
 
@@ -688,7 +694,7 @@ The video gets the same depth and parallax treatment as an image. Loop a 4-secon
 
 ### Tutorial 5: Multiple parallax sections
 
-The hero is one parallax group. You can add more groups below it, each with their own layers, scroll-driven into view. See `overrides/home.html` for the structure — additional `.mdx-parallax__group` sections after the first scroll in normally and can each have their own layered content.
+The hero is one parallax group. You can add more groups below it, each with their own layers, scroll-driven into view. See `overrides/home.html` for the structure: additional `.mdx-parallax__group` sections after the first scroll in normally and can each have their own layered content.
 
 ---
 
@@ -699,7 +705,7 @@ This pattern works for any docs site that wants a cinematic landing without taki
 - **Open-source project landing pages.** Replace generic GitHub README → docs site with something memorable. The [PAI](https://github.com/nirholas/PAI) docs bundled in `src/` are the production reference.
 - **Product documentation.** Internal docs, API references, or end-user guides where the homepage doubles as marketing.
 - **Personal portfolios.** Use the hero as a self-introduction, the rest as a CV or project list.
-- **Conference and event sites.** Speaker bios, schedules, FAQ — the hero sets atmosphere, the docs section handles logistics.
+- **Conference and event sites.** Speaker bios, schedules, FAQ: the hero sets atmosphere, the docs section handles logistics.
 - **Game and creative project sites.** Visual storytelling with depth, no JS framework, fast on mobile.
 - **Educational sites and online courses.** Course landing with parallax intro, content with full Material features (search, navigation, code copy, etc.).
 - **Internal tool documentation.** Engineering teams who want their internal docs to feel like a polished product.
@@ -712,13 +718,11 @@ The constraint is that the parallax shines on the homepage. Material handles eve
 
 - `perspective` and `translateZ` are supported in every modern browser. No polyfill is needed.
 - The scroll container is a normal scrollable element. Keyboard scrolling, wheel scrolling, and touch scrolling all work.
-- The `prefers-reduced-motion` media query disables the depth effect for users who opt out — `home.css` reserves a hook for this.
+- `home.css` does not include a `prefers-reduced-motion` rule. Add the snippet below to flatten the depth effect for users who opt out.
 - All layer images have empty `alt=""` because they are decorative. The semantic content lives in the hero text.
-- Safari has a `contain: strict` quirk that the CSS handles via a `.safari` class.
-- Firefox has a first-scroll repaint bug fixed by toggling a `.ff-hack` class.
-- The site works on iOS Safari, mobile Chrome, mobile Firefox.
+- `home.css` has two opt-in rules for browser quirks: `.safari` (drops `contain: strict` on the first group) and `.ff-hack` (the same for a Firefox first-scroll repaint bug). Nothing in this repository sets either class. The small scripts that do are listed in [How it works](src/overview/how-it-works.md) for you to add if you see the problem.
 
-To enable reduced motion:
+To honour reduced motion, add this to your own stylesheet:
 
 ```css
 @media (prefers-reduced-motion: reduce) {
@@ -733,14 +737,13 @@ To enable reduced motion:
 }
 ```
 
-This is included in `home.css` as commented-out scaffolding — uncomment it for production.
 
 ---
 
 ## Performance notes
 
 - The effect is entirely in the compositor. There is no main-thread work during scroll.
-- Layer images are the dominant cost. Keep AVIF files under 200 KB each. Four layers at 150 KB is 600 KB of hero assets — reasonable for a hero.
+- Layer images are the dominant cost. Keep AVIF files under 200 KB each. Four layers at 150 KB is 600 KB of hero assets: reasonable for a hero.
 - `translateZ` and `scale` together force layers onto their own composite layer. Do not add `will-change: transform` unless you measure a problem.
 - The scroll container is the only scrollable element. Don't nest another scrollable inside it unless you're comfortable debugging two axes of overflow.
 - Preloading the foreground (depth-1) layer with `<link rel="preload" as="image" type="image/avif">` improves perceived load time. The far layer can load lazily.
@@ -775,35 +778,41 @@ To use, run `claude` from the repo root and invoke a skill by name (e.g., `/setu
 
 ## FAQ
 
-**Does this work on mobile?**
-Yes. The same CSS runs on iOS Safari and mobile Chrome. Touch scrolling inside the container behaves correctly.
+### Does the parallax need JavaScript?
 
-**Can I use this outside MkDocs Material?**
-Yes. The CSS does not depend on MkDocs. You need the `.mdx-parallax` container, the `.mdx-parallax__layer` children, and the associated CSS. Port the template to whatever framework you use — Hugo, Jekyll, Astro, Next.js, plain HTML.
+No. The depth effect is `perspective` on the scroll container plus `translateZ` and `scale()` on each layer, all in `src/assets/stylesheets/home.css`. Material's own instant navigation and search do use JavaScript, and the optional Safari and Firefox quirk scripts (see Browser support) would too.
 
-**Can I animate anything else on scroll?**
-Yes, but you lose the "no JS" property. Scroll-linked animations via the new `animation-timeline: scroll()` CSS are a natural next step and are supported in recent Chromium. You can combine both.
+### How do I run it locally?
 
-**Why AVIF and not WebP?**
-AVIF compresses better at the quality needed for smooth, wide panoramas. WebP is an acceptable fallback, and the `<picture>` element handles the fallback for you automatically.
+`pip install -r requirements.txt`, then `mkdocs serve` and open http://localhost:8000. `mkdocs build` writes the static site to `_site/`. The pinned versions are in `requirements.txt` (Python 3.12 is what the deploy configs use).
 
-**Why `@4x` in the filenames?**
-The suffix is a convention borrowed from `mkdocs-material`. It marks the asset as a high-resolution source intended to be downscaled by the browser for display. It is purely a filename convention — no browser meaning.
+### Can I use this outside MkDocs Material?
 
-**What if I only have three layers, or five?**
-Three works. Five works. The depth table is a starting point, not a rule. Spread the depth values so each layer reads as distinct from its neighbors.
+The CSS does not depend on MkDocs. You need the `.mdx-parallax` container, the `.mdx-parallax__layer` children and the rules in `home.css`. The template (`overrides/home.html`) is Jinja for Material, so on another generator you port the markup by hand.
 
-**Is this SEO-friendly?**
-Yes. The page is fully server-rendered HTML. Search engines see the hero text, the navigation, and all content. The parallax is a CSS effect on top — Googlebot ignores transforms.
+### How many layers do I need?
 
-**Does it work without JavaScript enabled?**
-Yes. The parallax is pure CSS. Material's instant navigation and search require JS, but the rest of the site degrades gracefully.
+The default is four AVIF layers with depths 8, 5, 2 and 1 (back to front). The depth table is a starting point: use as many layers as you like and spread the depth values so each one reads as distinct. See "Per-layer CSS variables".
 
-**Can I use this commercially?**
-Yes. MIT license. Credit appreciated but not required.
+### Why AVIF?
 
-**The example content is about a Linux distro called PAI. What's the relationship?**
-PAI is the project that originally built this parallax pattern for its docs site. `scroll-zoom-thing` is the standalone extraction so others can use the technique. The PAI docs are bundled as the deployed example so you can see the pattern in production immediately. Replace `src/` with your own content to make it yours.
+The layers are wide panoramas and AVIF keeps them small at that quality. The `<picture>` element in `overrides/home.html` lets you add a fallback `<source>` in another format.
+
+### How do I start a new site from it?
+
+Run `./scripts/new-site.sh my-project minimal` (or `marketing-hero`, `product-docs`). It asks for the per-project variables, writes them into `mkdocs.yml` and the home template, and `mkdocs build --strict` should pass on the result. `examples/scaffold-and-build.sh` does the same without prompts.
+
+### Where is the live example deployed?
+
+At https://scroll-zoom-thing.pages.dev on Cloudflare Pages, built from this repository with `pip install -r requirements.txt && mkdocs build` and the `_site` output directory (see `wrangler.toml` and `src/deploy/cloudflare.md`). The same config files ship for Vercel, Netlify and Railway.
+
+### What are the social card and structured data settings?
+
+`overrides/main.html` adds Open Graph and Twitter tags and, on the home page, JSON-LD, to every page. Set `extra.og_image` in `mkdocs.yml` to an image under `src/` (this site uses `assets/social-card.png`, 1200x630) and `site_url` to your production URL so the image link is absolute.
+
+### Can I use it commercially?
+
+Read [LICENSE](LICENSE) first. It is an all-rights-reserved notice, so ask the author before copying or redistributing the template. The `About > License` page on the site describes the inherited Material for MkDocs MIT code separately.
 
 ---
 
@@ -819,10 +828,10 @@ Missing `scale(depth + 1)` rule, or it's been overridden somewhere in your CSS.
 `contain: strict` is missing from the first group, or it's disabled by a browser-specific override (check `.safari` and `.ff-hack` classes).
 
 **The first scroll causes a flash on Firefox.**
-The `.ff-hack` JavaScript toggle isn't installed. See `home.html` for the script.
+Nothing sets the `.ff-hack` class in this repository. Add the toggle script from [How it works](src/overview/how-it-works.md).
 
 **Layers disappear on Safari.**
-The `.safari` class detection script isn't running, so `contain: strict` is breaking Safari's transform paint. See `home.html`.
+Nothing sets the `.safari` class in this repository, so `contain: strict` can break Safari's transform paint. Add the detection script from [How it works](src/overview/how-it-works.md).
 
 **404 on AVIF assets in production.**
 Filename case-sensitivity. Linux is case-sensitive, macOS isn't. `1-Far@4x.avif` and `1-far@4x.avif` are the same file on macOS but different on Linux. Use lowercase consistently.
@@ -854,7 +863,7 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the full guide. The short version:
 
 The parallax technique, the original CSS, and the artistic direction come from [squidfunk/mkdocs-material](https://github.com/squidfunk/mkdocs-material) (MIT License, copyright Martin Donath). This repository is a clean extraction with documentation, skills, and agent prompts added on top. All credit for the underlying technique goes to the Material for MkDocs project. If you like this, support [@squidfunk on GitHub Sponsors](https://github.com/sponsors/squidfunk).
 
-The bundled example content (PAI documentation) is from the [PAI](https://github.com/nirholas/PAI) project — an open-source Linux OS for offline AI.
+The bundled example content (PAI documentation) is from the [PAI](https://github.com/nirholas/PAI) project: an open-source Linux OS for offline AI.
 
 ---
 

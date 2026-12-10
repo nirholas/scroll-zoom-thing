@@ -74,7 +74,7 @@ You are inside `scroll-zoom-thing`, a **template repository** for building docum
 
 **If you only remember three things:**
 
-1. **No JavaScript for the parallax.** It's CSS perspective + transforms. There is one tiny browser-quirk script (Safari/Firefox); that's it.
+1. **No JavaScript for the parallax.** It's CSS perspective + transforms. `home.css` carries opt-in `.safari` and `.ff-hack` rules; the scripts that set those classes are documented in `src/overview/how-it-works.md` but are not installed by default.
 2. **The depth ladder is `8, 5, 2, 1`** for the four layers (back-to-front). These numbers are battle-tested. Tune within ±2 of each before considering structural changes.
 3. **`mkdocs build --strict` must pass before you ship.** Strict mode is the test suite. If it fails, you have broken nav links.
 

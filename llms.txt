@@ -33,7 +33,7 @@ After `AGENTS.md`, the most useful files in priority order:
 
 `perspective` on the scroll container `.mdx-parallax` establishes a 3D context. Each `<picture>` layer uses `translateZ(-N)` to sit at a different depth. The browser's natural 3D projection makes deeper layers move slower during scroll. `scale(depth + 1)` compensates for the depth-induced size reduction.
 
-There is **no JavaScript** in the parallax. Two tiny browser-quirk scripts handle Safari and Firefox first-paint issues; that's it.
+There is **no JavaScript** in the parallax. `home.css` has opt-in `.safari` and `.ff-hack` rules for browser quirks; nothing in the repository sets those classes.
 
 ## Per-layer variables
 
