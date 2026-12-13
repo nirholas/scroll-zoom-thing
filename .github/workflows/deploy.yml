@@ -27,7 +27,7 @@ jobs:
       - run: pip install -r requirements.txt
       - uses: actions/configure-pages@v6
       - run: mkdocs build
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
